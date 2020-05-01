@@ -1,0 +1,54 @@
+Please see the readme or the *releases* tab for the latest release.
+
+== With plugins block and the Gradle Plugin Portal
+The plugin is available from both the https://plugins.gradle.org/plugin/com.autonomousapps.dependency-analysis[Gradle Plugin Portal] and https://search.maven.org/search?q=com.autonomousapps[Maven Central].
+
+Add to your root project.
+
+.root build.gradle
+[source,groovy]
+----
+plugins {
+  id 'com.autonomousapps.dependency-analysis' version "${latest_version}"
+}
+----
+
+== With plugins block and the Maven Central
+If you prefer to resolve from Maven Central, you can add the following to your `settings.gradle`
+
+.settings.gradle
+[source,groovy]
+----
+pluginManagement {
+  repositories {
+    // releases
+    mavenCentral()
+    // snapshots
+    maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+    // Once you start using pluginManagement, you should explicitly add this, unless you NEVER
+    // want to use this repository
+    gradlePluginPortal()
+  }
+}
+----
+
+== Legacy approach
+Or, if you prefer not to use the `plugins {}` syntax, you can use the legacy approach:
+
+.root build.gradle
+[source,groovy]
+----
+buildscript {
+  repositories {
+    // releases
+    mavenCentral()
+    // snapshots
+    maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+  }
+  dependencies {
+    classpath "com.autonomousapps:dependency-analysis-gradle-plugin:${latest_version}"
+  }
+}
+
+apply plugin: "com.autonomousapps.dependency-analysis"
+----
