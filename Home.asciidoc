@@ -1,4 +1,4 @@
-Detailed guidance on how to use, and get the most out of, the Dependency Analysis Plugin.
+Detailed guidance on how to use, and get the most out of, the *Dependency Analysis Plugin*.
 
 = Use Cases
 We'll get started with the primary use-cases the plugin supports. This plugin will tell you the following about your project:
