@@ -1,0 +1,8 @@
+. Android Gradle Plugin: this plugin is built with AGP 3.6.3. It is tested to work with AGP 3.5.3,
+3.6.3, 4.0.0-beta05, and 4.1.0-alpha08 (`com.android.library` and `com.android.application` projects
+only).
+. Kotlin plugin: tested with Kotlin 1.3.72.
+. Java Library Plugin: tested with the java-library plugin bundled with Gradle 6.1.1, 6.2.1, and 6.3.
+. Gradle: this plugin is built with Gradle 6.3. It is tested against Gradle 6.1.1, 6.2.1, and 6.3.
+*The minimum required version of Gradle is 6.1.*
+. It works with Java, Kotlin, and Kapt, both multi-module JVM and Android projects.
