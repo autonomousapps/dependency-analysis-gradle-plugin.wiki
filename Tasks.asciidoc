@@ -1,0 +1,31 @@
+== Main tasks
+For most users, the only task you should care about is `buildHealth`, which you would execute like so:
+
+----
+$ ./gradlew buildHealth
+----
+
+(or from the Gradle tasks pane in your IDE, under the "dependency-analysis" group)
+
+This task will analyze every subproject (aka "module") in your project, including the root project, for dependency- and plugin-related issues, and produce several reports at `build/reports/dependency-analysis/`, the main one of which is `advice.json`. This report is generated in json format because it is intended for machine consumption and post-processing for advanced users. In addition to this main report, there are several others that are more human-readable, in the same directory.
+
+== Other tasks
+For a complete accounting of the tasks used by the plugin, please see source at `com.autonomousapps.tasks`. Some of the most important ones are listed below.
+
+=== AdviceTask
+Each subproject in your project will have an instance of `AdviceTask` added, with names like `advice$variantName`. For example, `adviceDebug`, `adviceFlavorDebug`, and `adviceMain` (for JVM projects). If you want to run the advice on just a single project, execute
+
+----
+$ ./gradlew some-project:adviceDebug
+----
+
+This will produce several reports at `some-project/build/reports/dependency-analysis/debug/`.
+
+=== AbiAnalysisTask
+You might be interested in your project's ABI. If so, you can execute
+
+----
+$ ./gradlew some-project:abiAnalysisDebug
+----
+
+This will produce several reports at `some-project/build/reports/dependency-analysis/debug/intermediates/`. `abi.json` is intended for machine use, while `abi-dump.txt` is a human-readable ABI report. This task is used to help the plugin understand whether some dependency ought to be `api` or `implementation`. These reports are in the `intermediates/` directory as they are not considered "terminal" reports (cf the advice reports).
