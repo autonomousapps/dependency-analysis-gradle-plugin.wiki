@@ -140,3 +140,6 @@ dependencyAnalysis {
   chatty(false) // default is true
 }
 ----
+
+== ABI Filtering
+See the https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/wiki/ABI-filtering[dedicated page].
