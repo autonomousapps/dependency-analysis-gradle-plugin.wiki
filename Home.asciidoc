@@ -13,7 +13,7 @@ at runtime.
 . Plugins that are applied but which can be removed.
 
 This is printed to console in a narrative form, and also written to disk as JSON. The JSON output
-has several components (see the `com.autonomousapps.advice.Advice` model class):
+has several components (see the https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/master/src/main/kotlin/com/autonomousapps/advice/Advice.kt[`com.autonomousapps.advice.Advice`] model class):
 
 . Dependency (identifier, resolved version, and declared configuration, if any)
 . "fromConfiguration", which is the configuration on which the dependency is currently declared.
