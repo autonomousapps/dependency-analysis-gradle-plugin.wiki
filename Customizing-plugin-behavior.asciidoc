@@ -1,21 +1,6 @@
 The plugin provides a `dependencyAnalysis {}` extension (`com.autonomousapps.DependencyAnalysisExtension`)
 for configuration.
 
-== Customizing which variants to analyze
-If your Android project uses flavors or custom build types, you may wish to change the default
-variant that is analyzed. By default, this plugin will analyze the `debug` variant for Android, and
-the `main` source set for Java. To customize this, add the following to your root build script.
-
-.root build.gradle
-[source,groovy]
-----
-dependencyAnalysis {
-  setVariants("my", "custom", "variants")
-}
-----
-
-If the plugin cannot find any variants by these names, it will first fallback to the defaults ("debug" and "main"), and then simply ignore the given subproject.
-
 == Failure conditions and filtering
 By default, the plugin's tasks will not fail a build upon detection of dependency issues; they
 simply print results to console and to disk. If you would prefer your build to fail if there are
