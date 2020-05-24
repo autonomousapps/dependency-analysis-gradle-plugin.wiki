@@ -4,7 +4,8 @@ Detailed guidance on how to use, and get the most out of, the *Dependency Analys
 We'll get started with the primary use-cases the plugin supports. This plugin will tell you the following about your project:
 
 . Unused dependencies which should be removed.
-. Declared dependencies which are on the wrong configuration (`api` vs `implementation` vs `compileOnly`)
+. Declared dependencies which are on the wrong configuration (`api` vs `implementation` vs `compileOnly`).
+This is variant-aware, so it might tell you to use `debugImplementation`, for example.
 . Transitively used dependencies which ought to be declared directly, and on which configuration.
 . Dependencies which could be declared on the `compileOnly` configuration, as they're not required
 at runtime.
