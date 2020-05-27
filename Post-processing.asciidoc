@@ -19,8 +19,9 @@ tasks.register("postProcess") {
   doLast {
     // Use your preferred json deserialization library. This project uses Moshi. See
     // com.autonomousapps.internal.utils.moshi.kt for examples.
-    val advice = inputs.files.singleFile.readText().fromJsonSet<com.autonomousapps.advice.ComprehensiveAdvice>()
-    println(advice.joinToString("\n"))
+    val advice: com.autonomousapps.advice.ComprehensiveAdvice = 
+      inputs.files.singleFile.readText().fromJson<com.autonomousapps.advice.ComprehensiveAdvice>()
+    println(advice.toPrettyString())
   }
 }
 ----
@@ -29,9 +30,26 @@ This snippet registers a task in a subproject. This task's name is "postProcess"
 like `./gradlew some-module:postProcess` and it would generate output like the following:
 
 ----
-Advice(dependency=io.reactivex.rxjava2:rxandroid:2.1.0, fromConfiguration=implementation, toConfiguration=null)
-Advice(dependency=io.reactivex.rxjava2:rxjava:2.2.9, fromConfiguration=implementation, toConfiguration=api)
-Advice(dependency=io.reactivex.rxjava2:rxkotlin:2.3.0, fromConfiguration=implementation, toConfiguration=null)
+{
+  "dependencyAdvice": [
+    {
+      "dependency": {
+        "identifier": "androidx.appcompat:appcompat",
+        "resolvedVersion": "1.1.0-rc01",
+        "configurationName": "implementation"
+      },
+      "usedTransitiveDependencies": [],
+      "fromConfiguration": "implementation"
+    }
+  ],
+  "pluginAdvice": [
+    {
+      "redundantPlugin": "java-library",
+      "reason": "this project has both java-library and org.jetbrains.kotlin.jvm applied, which is redundant. You can remove java-library"
+    }
+  ]
+
+}
 ----
 
 This is considered the canonical way to consume the produced "advice" at this time.
