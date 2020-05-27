@@ -48,7 +48,6 @@ like `./gradlew some-module:postProcess` and it would generate output like the f
       "reason": "this project has both java-library and org.jetbrains.kotlin.jvm applied, which is redundant. You can remove java-library"
     }
   ]
-
 }
 ----
 
