@@ -29,6 +29,7 @@ tasks.register("postProcess") {
 This snippet registers a task in a subproject. This task's name is "postProcess". One could invoke it
 like `./gradlew some-module:postProcess` and it would generate output like the following:
 
+[source,json]
 ----
 {
   "dependencyAdvice": [
