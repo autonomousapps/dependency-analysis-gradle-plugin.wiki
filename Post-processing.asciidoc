@@ -12,14 +12,14 @@ tasks.register("postProcess") {
   val dependencyAnalysis =
     project.extensions.getByType(com.autonomousapps.DependencyAnalysisSubExtension::class.java)
 
-  inputs.file(dependencyAnalysis.adviceOutputFor("debug"))
+  inputs.file(dependencyAnalysis.adviceOutput())
     .withPropertyName("path")
     .withPathSensitivity(PathSensitivity.NONE)
 
   doLast {
     // Use your preferred json deserialization library. This project uses Moshi. See
     // com.autonomousapps.internal.utils.moshi.kt for examples.
-    val advice = inputs.files.singleFile.readText().fromJsonSet<com.autonomousapps.advice.Advice>()
+    val advice = inputs.files.singleFile.readText().fromJsonSet<com.autonomousapps.advice.ComprehensiveAdvice>()
     println(advice.joinToString("\n"))
   }
 }
