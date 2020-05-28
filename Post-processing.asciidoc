@@ -7,27 +7,22 @@ following in order to get started. What follows is an example using Gradle's run
 .some-module/build.gradle.kts
 [source,kotlin]
 ----
-tasks.register("postProcess") {
-  // Get a reference to the extension. Use DependencyAnalysisExtension for the root project.
-  val dependencyAnalysis =
-    project.extensions.getByType(com.autonomousapps.DependencyAnalysisSubExtension::class.java)
-
-  inputs.file(dependencyAnalysis.adviceOutput())
-    .withPropertyName("path")
-    .withPathSensitivity(PathSensitivity.NONE)
-
+// Create a new task with type `AbstractPostProcessingTask`
+val postTask = tasks.register<com.autonomousapps.AbstractPostProcessingTask>("postProcess") {
   doLast {
-    // Use your preferred json deserialization library. This project uses Moshi. See
-    // com.autonomousapps.internal.utils.moshi.kt for examples.
-    val advice: com.autonomousapps.advice.ComprehensiveAdvice = 
-      inputs.files.singleFile.readText().fromJson<com.autonomousapps.advice.ComprehensiveAdvice>()
+    val advice = comprehensiveAdvice()
     println(advice.toPrettyString())
   }
 }
+
+// Get a reference to the extension. Use DependencyAnalysisExtension for the root project.
+val dependencyAnalysis =
+        project.extensions.getByType(com.autonomousapps.DependencyAnalysisSubExtension::class.java)
+// Register your new task
+dependencyAnalysis.registerPostProcessingTask(postTask)
 ----
 
-This snippet registers a task in a subproject. This task's name is "postProcess". One could invoke it
-like `./gradlew some-module:postProcess` and it would generate output like the following:
+This snippet registers a task in a subproject that will run automatically on an invocation of `:buildHealth` or `:some-module:aggregateAdvice`. You could also invoke it manually and it will correctly execute all the depending tasks. The output will look like the following:
 
 [source,json]
 ----
@@ -53,3 +48,29 @@ like `./gradlew some-module:postProcess` and it would generate output like the f
 ----
 
 This is considered the canonical way to consume the produced "advice" at this time.
+
+'''
+
+The docs below are from the original method of post-processing and will be removed once we're certain the new approach works well.
+
+.some-module/build.gradle.kts
+[source,kotlin]
+----
+tasks.register("postProcess") {
+  // Get a reference to the extension. Use DependencyAnalysisExtension for the root project.
+  val dependencyAnalysis =
+    project.extensions.getByType(com.autonomousapps.DependencyAnalysisSubExtension::class.java)
+
+  inputs.file(dependencyAnalysis.adviceOutput())
+    .withPropertyName("path")
+    .withPathSensitivity(PathSensitivity.NONE)
+
+  doLast {
+    // Use your preferred json deserialization library. This project uses Moshi. See
+    // com.autonomousapps.internal.utils.moshi.kt for examples.
+    val advice: com.autonomousapps.advice.ComprehensiveAdvice = 
+      inputs.files.singleFile.readText().fromJson<com.autonomousapps.advice.ComprehensiveAdvice>()
+    println(advice.toPrettyString())
+  }
+}
+----
