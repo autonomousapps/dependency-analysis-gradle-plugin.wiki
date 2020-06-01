@@ -9,40 +9,45 @@ issues, you can configure the plugin as follows:
 .root build.gradle
 [source,groovy]
 ----
-dependencyAnalysis {
+dependencyAnalysis
   issues {
-    // Default for all issue types is "warn"
-    // Can set behavior for all issue types
-    onAny {
-      fail() // or...
-      warn() // or...
-      ignore()
+    // configure for all projects
+    all {
+      // set behavior for all issue typesk
+      onAny {
+        severity(<'fail'|'warn'|'ignore'>) // default is 'warn'
+        exclude('an:external-dep', 'another:external-dep', ':a:project-dep')
+      }
+      // or configure per-type
+      onUnusedDependencies { ... }
+      onUsedTransitiveDependencies { ... }
+      onIncorrectConfiguration { ... }
+      onRedundantPlugins { ... } // no excludes in this case
     }
-    // Or configure behavior per-type
-    onUnusedDependencies { ... }
-    onUsedTransitiveDependencies { ... }
-    onIncorrectConfiguration { ... }
+    // or configure per project
+    project(':lib') {
+      ...
+    }
   }
 }
 ----
 
-It is also possible to tell the plugin to filter out specific dependencies.
-Both the `fail()` and `warn()` except a String varargs or `Iterable<String>`. For example:
+Or if you prefer, you can configure this in the subproject's build script directly (instead of using `project(':some-project') {}`
 
-.root build.gradle
+.subproject some-project/build.gradle
 [source,groovy]
 ----
 dependencyAnalysis {
-  issues {
-    onUnusedDependencies {
-      fail("org.jetbrains.kotlin:kotlin-stdlib-jdk7", "androidx.core:core-ktx")
-    }
+  onAny {
+    severity(<'fail'|'warn'|'ignore'>)
+    exclude('an:external-dep', 'another:external-dep', ':a:project-dep')
   }
+  onUnusedDependencies { ... }
+  onUsedTransitiveDependencies { ... }
+  onIncorrectConfiguration { ... }
+  onRedundantPlugins { ... } // no excludes in this case
 }
 ----
-
-Please note that the `ignore()` method takes no argument, as it already tells the plugin to ignore
-everything.
 
 If your build fails, the plugin will print the reason why to console, along with the path to the
 report. Please see [Use cases](#use-cases), above, for help on understanding the report.
@@ -92,7 +97,9 @@ configuration option to "ignore ktx dependencies". That may be enabled as follow
 ----
 dependencyAnalysis {
   issues {
-    ignoreKtx(true) // default is false
+    all {
+      ignoreKtx(true) // default is false
+    }
   }
 }
 ----
