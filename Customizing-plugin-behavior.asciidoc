@@ -22,6 +22,7 @@ dependencyAnalysis
       onUnusedDependencies { ... }
       onUsedTransitiveDependencies { ... }
       onIncorrectConfiguration { ... }
+      onUnusedAnnotationProcessors { ... } 
       onRedundantPlugins { ... } // no excludes in this case
     }
     // or configure per project
@@ -45,6 +46,7 @@ dependencyAnalysis {
   onUnusedDependencies { ... }
   onUsedTransitiveDependencies { ... }
   onIncorrectConfiguration { ... }
+  onUnusedAnnotationProcessors { ... } 
   onRedundantPlugins { ... } // no excludes in this case
 }
 ----
