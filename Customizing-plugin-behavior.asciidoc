@@ -72,7 +72,7 @@ dependencyAnalysis {
   }
 }
 ----
-The name you specify for your bundle is arbitrary, but must be unique. See the [javadoc](https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/extension/DependenciesHandler.kt) on `DependenciesHandler` for more examples.
+The name you specify for your bundle is arbitrary, but must be unique. See the https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/extension/DependenciesHandler.kt[javadoc] on `DependenciesHandler` for more examples.
 
 == "Ktx" dependencies
 In Android, it is common to add dependencies like `androidx.core:core-ktx` and
