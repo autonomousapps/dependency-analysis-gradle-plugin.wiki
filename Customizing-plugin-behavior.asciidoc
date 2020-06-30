@@ -54,34 +54,25 @@ dependencyAnalysis {
 If your build fails, the plugin will print the reason why to console, along with the path to the
 report. Please see [Use cases](#use-cases), above, for help on understanding the report.
 
-== "Facade" dependencies
-_Since v0.41.0_
+== Logical dependency groups, aka dependency "bundles"
+_Since v0.47.0_
 
-A facade dependency is a _family_ of dependencies that are meant to be consumed via a _facade_. For example, the `org.jetbrains.kotlin:kotlin-stdlib-jdk8` dependencies transitively includes `org.jetbrains.kotlin:kotlin-stdlib`, making this _pair_ of dependencies into a family. Users are typically expected to declare the _facade_ (in this case the `-jdk8` variant), and use the transitively included dependency (the un-decorated "core" variant) without having to declare it.
+A logical dependency or, to use the language of the DSL, a dependency "bundle", is a family of related dependencies that are meant to be consumed as a group, or logical whole, even though they are published as independent artifacts. For example, the `org.jetbrains.kotlin:kotlin-stdlib-jdk8` dependencies transitively includes `org.jetbrains.kotlin:kotlin-stdlib`, making this pair of dependencies into a a single logical whole. In this example, users are typically expected to declare the `-jdk8` variant, and use the transitively included dependency (the un-decorated "core" variant) without having to declare it.
 
-By default, the plugin will consider `kotlin-stdlib-*` family of dependencies to be in such a family, and will not warn users about using the core `kotlin-stdlib` artifact without declaring it; nor will it warn about the `kotlin-stdlib-*` variant being "unused" if a member of the family _is_ used. This behavior is configurable.
-
-If you want to add custom "facade" groups (by "group" we mean `org.jetbrains.kotlin` to continue the example), you can do the following:
+If you want to treat the Kotlin stdlib group as a dependency bundle, you can do the following:
 
 .root build.gradle
 [source,groovy]
 ----
 dependencyAnalysis {
-  setFacadeGroups("com.some-group", "com.another-group")   // varargs; or
-  setFacadeGroups(["com.some-group", "com.another-group"]) // iterable
+  dependencies {
+    bundle("kotlin-stdlib") {
+      includeGroup("org.jetbrains.kotlin")
+    }
+  }
 }
 ----
-Please note that, when explicitly setting the facade groups, this will _unset_ the default Kotlin group. If you also want that, you must add it yourself.
-
-If this facade behavior is considered undesirable, you may set an empty group as follows:
-
-.root build.gradle
-[source,groovy]
-----
-dependencyAnalysis {
-  setFacadeGroups()
-}
-----
+The name you specify for your bundle is arbitrary, but must be unique. See the [javadoc](https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/extension/DependenciesHandler.kt) on `DependenciesHandler` for more examples.
 
 == "Ktx" dependencies
 In Android, it is common to add dependencies like `androidx.core:core-ktx` and
