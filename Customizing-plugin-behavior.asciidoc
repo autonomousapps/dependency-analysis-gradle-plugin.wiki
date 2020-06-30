@@ -113,18 +113,5 @@ dependencyAnalysis {
 }
 ----
 
-== Configuring level of console output
-On larger builds, the plugin's default behavior of printing the advice directly to the console can have negative
-performance ramifications (printing is slow). If you are comfortable reading the advice as json (printed to disk),
-you can reduce the "chattiness" like so:
-
-.root build.gradle
-[source,groovy]
-----
-dependencyAnalysis {
-  chatty(false) // default is true
-}
-----
-
 == ABI Filtering
 See the https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/wiki/ABI-filtering[dedicated page].
