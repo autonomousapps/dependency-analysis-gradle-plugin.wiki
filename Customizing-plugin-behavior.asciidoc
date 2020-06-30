@@ -57,7 +57,7 @@ report. Please see [Use cases](#use-cases), above, for help on understanding the
 == Logical dependency groups, aka dependency "bundles"
 _Since v0.47.0_
 
-A logical dependency or, to use the language of the DSL, a dependency "bundle", is a family of related dependencies that are meant to be consumed as a group, or logical whole, even though they are published as independent artifacts. For example, the `org.jetbrains.kotlin:kotlin-stdlib-jdk8` dependencies transitively includes `org.jetbrains.kotlin:kotlin-stdlib`, making this pair of dependencies into a a single logical whole. In this example, users are typically expected to declare the `-jdk8` variant, and use the transitively included dependency (the un-decorated "core" variant) without having to declare it.
+A logical dependency or, to use the language of the DSL, a dependency "bundle", is a family of related dependencies that are meant to be consumed as a group, or logical whole, even though they are published as independent artifacts. For example, the `org.jetbrains.kotlin:kotlin-stdlib-jdk8` dependency transitively includes `org.jetbrains.kotlin:kotlin-stdlib`, making this pair of dependencies into a a single logical whole. In this example, users are typically expected to declare the `-jdk8` variant, and use the transitively included dependency (the un-decorated "core" variant) without having to declare it.
 
 If you want to treat the Kotlin stdlib group as a dependency bundle, you can do the following:
 
