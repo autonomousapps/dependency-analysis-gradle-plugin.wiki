@@ -13,7 +13,7 @@ plugins {
 }
 ----
 
-== With plugins block and the Maven Central
+== With plugins block and Maven Central
 If you prefer to resolve from Maven Central, you can add the following to your `settings.gradle`
 
 .settings.gradle
