@@ -1,5 +1,7 @@
 == Main tasks
-For most users, the only task you should care about is `buildHealth`, which you would execute like so:
+There are several _primary_ tasks intended for use by end-users of the plugin. You may consider them the plugin's "API", in a manner of speaking. They are listed below.
+
+=== Build health
 
 ----
 $ ./gradlew buildHealth
@@ -9,8 +11,64 @@ $ ./gradlew buildHealth
 
 This task will analyze every subproject (aka "module") in your project, including the root project, for dependency- and plugin-related issues, and produce several reports at `build/reports/dependency-analysis/`, the main one of which is `advice.json`. This report is generated in json format because it is intended for machine consumption and post-processing for advanced users. In addition to this main report, there are several others that are more human-readable, in the same directory.
 
+*Importantly, this task respects the `severity` setting, and so may fail if configured to do so.*
+
+=== Project health
+
+----
+$ ./gradlew :proj:projectHealth
+----
+
+`projectHealth` is the subproject- or module-analogue of `buildHealth`. It will emit advice for specific projects.
+
+*Importantly, this task respects the `severity` setting, and so may fail if configured to do so.*
+
+=== Reason
+
+----
+$ ./gradlew :proj:reason --id <identifier>
+----
+
+where *<identifier>* is a _module_ identifier such as `:some-proj` or `com.company:artifact` (nb: _without_ a version). You would execute this task to gain additional insight into the _reason_ for some piece of advice. Consider the following example:
+
+You run `:proj:projectHealth` and see
+
+----
+Existing dependencies which should be modified to be as indicated:
+- api(project(":db")) (was implementation)
+- api("androidx.appcompat:appcompat:1.1.0-rc01") (was implementation)
+----
+
+You want to understand why you are seeing this advice, so you run
+----
+$ ./gradlew :proj:reason --id :db
+----
+and you may see something like
+----
+> Task :proj:reason
+You asked about the dependency :db. You have been advised to change this dependency to api from implementation.
+
+Shortest path to :db from the current project:
+:proj
+\--- :db
+
+Dependency :db provides the following:
+- 15 classes
+- 8 public constants
+
+And this dependency is exposed as part of this project's ABI.
+----
+
+Or alternatively, you run
+----
+$ ./gradlew proj:reason --id androidx.appcompat:appcompat
+----
+with similar output. (Further improvements are planned for this feature.)
+
 == Other tasks
 For a complete accounting of the tasks used by the plugin, please see source at `com.autonomousapps.tasks`. Some of the most important ones are listed below.
+
+*Importantly, none of these tasks are considered "public API" for this plugin. In particular, they will _not_ respect the `severity` setting.*
 
 === AdviceTask
 Each subproject in your project will have an instance of `AdviceTask` added, with names like `advice$variantName`. For example, `adviceDebug`, `adviceFlavorDebug`, and `adviceMain` (for JVM projects). If you want to run the advice on just a single project, execute
