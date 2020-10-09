@@ -52,7 +52,7 @@ dependencyAnalysis {
 ----
 
 If your build fails, the plugin will print the reason why to console, along with the path to the
-report. Please see [Use cases](#use-cases), above, for help on understanding the report.
+report. Please see https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/wiki#use-cases[Use cases], above, for help on understanding the report.
 
 == Logical dependency groups, aka dependency "bundles"
 _Since v0.47.0_
