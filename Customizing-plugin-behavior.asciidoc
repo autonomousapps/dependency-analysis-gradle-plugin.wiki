@@ -13,7 +13,7 @@ dependencyAnalysis
   issues {
     // configure for all projects
     all {
-      // set behavior for all issue typesk
+      // set behavior for all issue types
       onAny {
         severity(<'fail'|'warn'|'ignore'>) // default is 'warn'
         exclude('an:external-dep', 'another:external-dep', ':a:project-dep')
