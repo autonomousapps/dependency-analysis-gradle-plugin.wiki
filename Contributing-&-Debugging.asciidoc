@@ -67,16 +67,12 @@ $ ./gradlew fT -DfuncTest.quick
 
 and can be debugged in a similar fashion to the composite build debugging discussed above. There are important differences, however.
 
-*First*, open `com.autonomousapps.utils.runner.kt` and uncomment `//withDebug(true)` at the bottom.
-
-WARNING: you must comment this out again before running the full test suite, as there is a bug in gradle that causes many tests to fail when this is enabled.
-
-*Second*, execute the build
+First, execute the build
 
 ----
 $ ./gradlew fT -DfuncTest.quick --debug-jvm
 ----
 
-Take note that the debug flag is different in this context. No, I don't know why.
+Take note that the debug flag is different in this context. This has to do with the fact that TestKit-driven tests run test builds in a separate JVM, distinct from the Gradle process driving the build.
 
-The build will run for a bit, but once it finishes compilation and gets to where it wants to execute the `functionalTest` task, it will seem to hang. Now, go to your IDE and click the debug button for your Debug Gradle run config.
+The build will run for a bit, but once it finishes compilation and gets to where it wants to execute the `functionalTest` task, it will seem to hang. *Now*, go to your IDE and click the debug button for your Debug Gradle run config.
