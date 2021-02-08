@@ -1,16 +1,13 @@
 == Compatibilities
-. Android Gradle Plugin: this plugin is built with AGP 3.6.3. It is tested to work with AGP 3.5.3,
-3.6.3, 4.0.0-beta05, and 4.1.0-alpha08 (`com.android.library` and `com.android.application` projects
-only).
-. Kotlin plugin: tested with Kotlin 1.3.72.
-. Java Library Plugin: tested with the java-library plugin bundled with Gradle 6.1.1, 6.2.1, and 6.3.
-. Gradle: this plugin is built with Gradle 6.3. It is tested against Gradle 6.1.1, 6.2.1, and 6.3.
+. It works for standard Java projects, standard Kotlin JVM projects, Android projects written in Kotlin or Java, and also Spring Boot.
+. Android Gradle Plugin: this plugin is built with AGP 4.1.2. It is tested to work with AGP 3.5.4,
+3.6.4, 4.0.1, 4.1.2, 4.2.0-beta04, and 7.0.0-alpha05 (`com.android.library` and `com.android.application` projects only). This plugin will fail if used with a version of AGP lower than 3.6.4, and emit a warning if used with a version higher than 7.0.0-alpha05 (as an indication it is not tested against that version).
+. Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 1.4.21.
+. Java plugins: tested with the `java`, `java-library`, and `application` plugins bundled with Gradle 6.1.1 through 6.8.2.
+. Gradle: this plugin is built with Gradle 6.8.2. It is tested against Gradle 6.1.1 through 6.8.2.
 *The minimum required version of Gradle is 6.1.*
-. It works with Java, Kotlin, and Kapt, both multi-module JVM and Android projects.
 
 == Limitations
-Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately) in the following scenario:
+Groovy:: This plugin has no support for Groovy projects. This limitation may eventually be lifted.
 
-. Where A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` in your `gradle.properties` file).
-
-This limitation may eventually be lifted.
+False positives:: Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately), when A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` in your `gradle.properties` file). This limitation may eventually be lifted.
