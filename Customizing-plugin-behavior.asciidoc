@@ -1,6 +1,10 @@
 The plugin provides a `dependencyAnalysis {}` extension (`com.autonomousapps.DependencyAnalysisExtension`)
 for configuration.
 
+== Strict and non-strict modes
+
+TODO.
+
 == Failure conditions and filtering
 By default, the plugin's tasks will not fail a build upon detection of dependency issues; they
 simply print results to console and to disk. If you would prefer your build to fail if there are
