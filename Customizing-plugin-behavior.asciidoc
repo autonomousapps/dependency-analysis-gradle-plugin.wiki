@@ -3,7 +3,30 @@ for configuration.
 
 == Strict and non-strict modes
 
-TODO.
+v0.72.0 introduces the dichotomy of "strict" and "non-strict" modes. In the default strict mode (the behavior of the plugin since its inception), `buildHealth` will advise you to directly declare all dependencies used by every module in your project. In particular, this means that dependencies available transitively, and used directly, appear in the advice as dependencies that ought to be added. Consider this example:
+
+.A's compile classpath
+[source]
+----
+A --> B --> C
+----
+
+In this example, project `A` declares a dependency on `B`, which in turn has an `api` dependency on `C` (we know it's an `api`-like dependency because `C` is visible to `A`). If `A` uses `C` directly, then `buildHealth` will suggest you add `C` to `A` 's list of dependencies. This is strict mode.
+
+When strict mode is disabled, the plugin's behavior changes. It will now adjust the advice to conform to the following contract:
+
+1. If the transitive dependency is exposed as part of a module's ABI, then you will still be advised to declare that dependency on the `api` configuration. This is necessary for correctness.
+2. If the transitive dependency is not exposed as part of a module's ABI (and would only need to be declared on `implementation`), then you will only be advised to add that dependency _if other advise would remove it from the compile classpath_.
+
+To disable strict mode:
+
+.root build.gradle
+[source,groovy]
+----
+dependencyAnalysis
+  strictMode(false) // default is true
+}
+----
 
 == Failure conditions and filtering
 By default, the plugin's tasks will not fail a build upon detection of dependency issues; they
