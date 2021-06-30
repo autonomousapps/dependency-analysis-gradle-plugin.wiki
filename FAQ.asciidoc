@@ -1,0 +1,42 @@
+= TypeNotPresentException: Type org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension in Kotlin jvm library
+
+https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/issues/432[Exemplar issue]
+
+This error is due to the unavoidable fact that, if your build uses Kotlin in any of its subprojects, then this plugin's classes must be loaded in the same classloader as the Kotlin Gradle Plugin. This is discussed in the Gradle community slack https://gradle-community.slack.com/archives/CA745PZHN/p1619065317165600[here]. To understand what's going on, consider the following:
+
+.root `build.gradle`
+[source,kotlin]
+----
+plugins {
+  id("com.autonomousapps.dependency-analysis") version("<latest-version>")
+}
+----
+
+.`library/build.gradle`
+[source,kotlin]
+----
+plugins {
+  id("org.jetbrains.kotlin.jvm") version("<latest-version>")
+}
+----
+
+If you now try to invoke either `./gradlew buildHealth` or `./gradlew library:projectHealth`, the build will fail with a `TypeNotPresentException`. Fixing this is simple:
+
+.root `build.gradle`
+[source,kotlin]
+----
+plugins {
+  id("com.autonomousapps.dependency-analysis") version("<latest-version>")
+  id("org.jetbrains.kotlin.jvm") version("<latest-version>") apply false
+}
+----
+
+.`library/build.gradle`
+[source,kotlin]
+----
+plugins {
+  id("org.jetbrains.kotlin.jvm") // version would be an error
+}
+----
+
+The reason this solves the problem is that it loads both this plugin and the Kotlin Gradle Plugin in the same classloader. This limitation may one day go away, but you should not hold your breath.
