@@ -7,6 +7,7 @@ Detailed guidance on how to use, and get the most out of, the *Dependency Analys
 
 == Advice
 The plugin enables these use-cases through the concept of "advice". When you execute the `buildHealth` task, it analyzes your entire project, including all variants for Android projects, and does two things:
+
 . Prints that advice to the console in an easy-to-read format.
 . Prints that advice to disk as JSON for advanced users who want to automate post-processing the results.
 
