@@ -11,4 +11,4 @@ Groovy:: This plugin has no support for Groovy projects. This limitation may eve
 
 False positives:: 
 * Non-namespaced Android resources. Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately), when A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` in your `gradle.properties` file). This limitation may eventually be lifted.
-* Type parameters used by public members are not correctly identified as part of the ABI due to type erasure. This limitation may eventually be lifted.
+* Generic types and the ABI. Type parameters used by public members are not correctly identified as part of the ABI due to type erasure. This limitation may eventually be lifted.
