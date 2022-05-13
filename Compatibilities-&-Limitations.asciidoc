@@ -1,9 +1,9 @@
 == Compatibilities
 . It works for standard Java projects, standard Kotlin JVM projects, Android projects written in Kotlin or Java, and also Spring Boot.
-. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with AGP 4.2.2, 7.0.2, and 7.1.0-alpha11 (`com.android.library` and `com.android.application` projects only). This plugin will fail if used with a version of AGP lower than 4.2, and emit a warning if used with a version higher than 7.1.0-alpha11 (as an indication it is not tested against that version).
+. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with AGP 4.2.2, 7.0.x, 7.1.x, and 7.2.x (`com.android.library` and `com.android.application` projects only).
 . Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 1.5.21.
-. Java plugins: tested with the `java`, `java-library`, and `application` plugins bundled with Gradle 7.0.2 through 7.2.
-. Gradle: this plugin is built with Gradle 7.2. It is tested against Gradle 7.0.2 through 7.2.
+. Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle 7.0.2 through 7.4.
+. Gradle: this plugin is built with Gradle 7.4. It is tested against Gradle 7.0.2 through 7.4.
 *The minimum required version of Gradle is 7.0.*
 
 == Limitations
