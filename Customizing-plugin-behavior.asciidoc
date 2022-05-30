@@ -23,7 +23,7 @@ dependencyAnalysis {
       onUsedTransitiveDependencies { ... }
       onIncorrectConfiguration { ... }
       onUnusedAnnotationProcessors { ... } 
-      onRedundantPlugins { ... } // no excludes in this case
+      onRedundantPlugins { ... }
     }
     // or configure per project
     project(':lib') {
