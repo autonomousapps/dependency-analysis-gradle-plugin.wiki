@@ -9,7 +9,7 @@ issues, you can configure the plugin as follows:
 .root build.gradle
 [source,groovy]
 ----
-dependencyAnalysis
+dependencyAnalysis {
   issues {
     // configure for all projects
     all {
@@ -39,15 +39,17 @@ Or if you prefer, you can configure this in the subproject's build script direct
 [source,groovy]
 ----
 dependencyAnalysis {
-  onAny {
-    severity(<'fail'|'warn'|'ignore'>)
-    exclude('an:external-dep', 'another:external-dep', ':a:project-dep')
+  issues {
+    onAny {
+      severity(<'fail'|'warn'|'ignore'>)
+      exclude('an:external-dep', 'another:external-dep', ':a:project-dep')
+    }
+    onUnusedDependencies { ... }
+    onUsedTransitiveDependencies { ... }
+    onIncorrectConfiguration { ... }
+    onUnusedAnnotationProcessors { ... } 
+    onRedundantPlugins { ... }
   }
-  onUnusedDependencies { ... }
-  onUsedTransitiveDependencies { ... }
-  onIncorrectConfiguration { ... }
-  onUnusedAnnotationProcessors { ... } 
-  onRedundantPlugins { ... } // no excludes in this case
 }
 ----
 
