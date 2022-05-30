@@ -67,4 +67,4 @@ dependencyAnalysis {
 }
 ----
 
-(recalling this takes a regex.) Now if we run `buildHealth` again, the plugin will no longer suggest that `com.some:thing:1.0` be `api`.
+(Recalling this takes a regex.) Now if we run `buildHealth` again, the plugin will no longer suggest that `com.some:thing:1.0` be `api`.
