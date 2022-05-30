@@ -1,14 +1,13 @@
 == Compatibilities
-. It works for standard Java projects, standard Kotlin JVM projects, Android projects written in Kotlin or Java, and also Spring Boot.
-. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with AGP 4.2.2, 7.0.x, 7.1.x, and 7.2.x (`com.android.library` and `com.android.application` projects only).
+. It works for JVM projects (Java, Kotlin, Groovy, Scala), and Android projects written in Kotlin or Java.
+. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with several other AGP versions (`com.android.library` and `com.android.application` projects only). See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/android/AbstractAndroidSpec.groovy#L28-L34[SUPPORTED_AGP_VERSIONS].
 . Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 1.5.21.
-. Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle 7.0.2 through 7.4.
-. Gradle: this plugin is built with Gradle 7.4. It is tested against Gradle 7.0.2 through 7.4.
+. Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle.
+. Groovy: tested with `java-library` + `groovy` and `application` + `groovy` plugins bundled with Gradle.
+. Scala: tested with `java-library` + `scala` and `application` + `scala` plugins bundled with Gradle.
+. Gradle: this plugin is built with Gradle 7.4. It is tested against several versions. See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/AbstractFunctionalSpec.groovy#L24-L31[SUPPORTED_GRADLE_VERSIONS].
 *The minimum required version of Gradle is 7.0.*
 
 == Limitations
-Groovy:: This plugin has no support for Groovy projects. This limitation may eventually be lifted.
-
 False positives:: 
 * Non-namespaced Android resources. Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately), when A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` or `android.nonTransitiveRClass=true` in your `gradle.properties` file). This limitation may eventually be lifted.
-* Generic types and the ABI. Type parameters used by public members are not correctly identified as part of the ABI due to type erasure. This limitation may eventually be lifted.
