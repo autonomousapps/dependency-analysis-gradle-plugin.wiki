@@ -22,6 +22,8 @@ dependencyAnalysis {
       onUnusedDependencies { ... }
       onUsedTransitiveDependencies { ... }
       onIncorrectConfiguration { ... }
+      onCompileOnly { ... }
+      onRuntimeOnly { ... }
       onUnusedAnnotationProcessors { ... } 
       onRedundantPlugins { ... }
     }
@@ -47,6 +49,8 @@ dependencyAnalysis {
     onUnusedDependencies { ... }
     onUsedTransitiveDependencies { ... }
     onIncorrectConfiguration { ... }
+    onCompileOnly { ... }
+    onRuntimeOnly { ... }
     onUnusedAnnotationProcessors { ... } 
     onRedundantPlugins { ... }
   }
