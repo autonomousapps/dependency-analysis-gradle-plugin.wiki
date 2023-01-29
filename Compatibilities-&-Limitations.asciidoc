@@ -1,7 +1,7 @@
 == Compatibilities
 . It works for JVM projects (Java, Kotlin, Groovy, Scala), and Android projects written in Kotlin or Java.
-. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with several other AGP versions (`com.android.library` and `com.android.application` projects only). See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/android/AbstractAndroidSpec.groovy#L28-L34[SUPPORTED_AGP_VERSIONS].
-. Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 1.5.21.
+. Android Gradle Plugin: this plugin is built with AGP 4.2.2. It is tested to work with several other AGP versions (`com.android.library` and `com.android.application` projects only). See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/android/AbstractAndroidSpec.groovy#L30-L38[SUPPORTED_AGP_VERSIONS].
+. Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 1.7.22.
 . Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle.
 . Groovy: tested with `java-library` + `groovy` and `application` + `groovy` plugins bundled with Gradle.
 . Scala: tested with `java-library` + `scala` and `application` + `scala` plugins bundled with Gradle.
