@@ -5,8 +5,8 @@
 . Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle.
 . Groovy: tested with `java-library` + `groovy` and `application` + `groovy` plugins bundled with Gradle.
 . Scala: tested with `java-library` + `scala` and `application` + `scala` plugins bundled with Gradle.
-. Gradle: this plugin is built with Gradle 7.4. It is tested against several versions. See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/AbstractFunctionalSpec.groovy#L24-L31[SUPPORTED_GRADLE_VERSIONS].
-*The minimum required version of Gradle is 7.0.*
+. Gradle: this plugin is built with Gradle 7.5. It is tested against several versions. See https://github.com/autonomousapps/dependency-analysis-android-gradle-plugin/blob/main/src/functionalTest/groovy/com/autonomousapps/AbstractFunctionalSpec.groovy#L24-L30[SUPPORTED_GRADLE_VERSIONS].
+*The minimum required version of Gradle is 7.2.*
 
 == Limitations
 False positives:: 
