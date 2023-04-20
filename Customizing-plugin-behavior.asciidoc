@@ -27,6 +27,9 @@ dependencyAnalysis {
       onUnusedAnnotationProcessors { ... } 
       onRedundantPlugins { ... }
     }
+    // and/or ignore the analysis for a complete source set (JVM projects)
+    ignoreSourceSet('testFixtures')
+    ignoreSourceSet('anotherSourceSet')
     // or configure per project
     project(':lib') {
       ...
