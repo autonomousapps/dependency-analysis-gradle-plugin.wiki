@@ -28,8 +28,8 @@ dependencyAnalysis {
       onRedundantPlugins { ... }
     }
     // and/or ignore the analysis for a complete source set (JVM projects)
-    ignoreSourceSet('testFixtures')
-    ignoreSourceSet('anotherSourceSet')
+    ignoreSourceSet('testFixtures', 'anotherSourceSet')
+    ignoreSourceSet('unknown') // no effect
     // or configure per project
     project(':lib') {
       ...
