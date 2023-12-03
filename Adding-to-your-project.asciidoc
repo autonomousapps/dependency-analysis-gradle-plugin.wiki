@@ -9,7 +9,10 @@ Add to your root project.
 [source,groovy]
 ----
 plugins {
-  id 'com.autonomousapps.dependency-analysis' version "${latest_version}"
+  // releases
+  id("com.autonomousapps.dependency-analysis") version "${latest_version}"
+  // latest snapshot
+  id("com.autonomousapps.dependency-analysis") version "+"
 }
 ----
 
@@ -46,7 +49,10 @@ buildscript {
     maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
   }
   dependencies {
-    classpath "com.autonomousapps:dependency-analysis-gradle-plugin:${latest_version}"
+    // releases
+    classpath("com.autonomousapps:dependency-analysis-gradle-plugin:${latest_version}")
+    // latest snapshot
+    classpath("com.autonomousapps:dependency-analysis-gradle-plugin:+")
   }
 }
 
