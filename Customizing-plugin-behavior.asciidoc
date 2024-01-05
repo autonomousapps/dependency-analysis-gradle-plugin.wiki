@@ -98,10 +98,8 @@ configuration option to "ignore ktx dependencies". That may be enabled as follow
 [source,groovy]
 ----
 dependencyAnalysis {
-  issues {
-    all {
-      ignoreKtx(true) // default is false
-    }
+  structure {
+    ignoreKtx(true) // default is false
   }
 }
 ----
