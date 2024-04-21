@@ -1,7 +1,9 @@
 == Main tasks
-There are several _primary_ tasks intended for use by end-users of the plugin. You may consider them the plugin's "API", in a manner of speaking. They are listed below.
+There are several _primary_ tasks intended for use by end-users of the plugin. You may consider them the plugin's "API", in a manner of speaking. They are listed below, although please note this list is often stale. For a complete list, run `./gradlew tasks --group dependency-analysis`.
 
 === Build health
+
+https://github.com/autonomousapps/dependency-analysis-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/tasks/BuildHealthTask.kt[BuildHealthTask]
 
 ----
 $ ./gradlew buildHealth
@@ -15,6 +17,8 @@ This task will analyze every subproject (aka "module") in your project, includin
 
 === Project health
 
+https://github.com/autonomousapps/dependency-analysis-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/tasks/ProjectHealthTask.kt[ProjectHealthTask]
+
 ----
 $ ./gradlew :proj:projectHealth
 ----
@@ -24,6 +28,8 @@ $ ./gradlew :proj:projectHealth
 *Importantly, this task respects the `severity` setting, and so may fail if configured to do so.*
 
 === Reason
+
+https://github.com/autonomousapps/dependency-analysis-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/tasks/ReasonTask.kt[ReasonTask]
 
 ----
 $ ./gradlew :proj:reason --id <identifier>
@@ -35,8 +41,8 @@ You run `:proj:projectHealth` and see
 
 ----
 Existing dependencies which should be modified to be as indicated:
-- api(project(":db")) (was implementation)
-- api("androidx.appcompat:appcompat:1.1.0-rc01") (was implementation)
+ api(project(":db")) (was implementation)
+ api("androidx.appcompat:appcompat:1.1.0-rc01") (was implementation)
 ----
 
 You want to understand why you are seeing this advice, so you run
@@ -64,6 +70,23 @@ Or alternatively, you run
 $ ./gradlew proj:reason --id androidx.appcompat:appcompat
 ----
 with similar output. (Further improvements are planned for this feature.)
+
+=== Fix Dependencies
+
+https://github.com/autonomousapps/dependency-analysis-gradle-plugin/blob/main/src/main/kotlin/com/autonomousapps/tasks/RewriteTask.kt[RewriteTask]
+
+This plugin supports the ability to auto-remediate, or auto-fix, the dependency-related issues it finds. It is based on a
+https://github.com/autonomousapps/gradle-script-grammar[simplified grammar] capable of parsing the most common Groovy and 
+Kotlin DSL build script elements; this grammar does stumble over some things, such as `if`-statements.
+
+----
+$ ./gradlew proj:fixDependencies
+----
+
+Or, for only "safe" fixes:
+----
+$ ./gradlew proj:fixDependencies --upgrade
+----
 
 == Other tasks
 For a complete accounting of the tasks used by the plugin, please see source at `com.autonomousapps.tasks`. Some of the most important ones are listed below.
