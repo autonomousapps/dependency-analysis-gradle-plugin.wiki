@@ -41,6 +41,21 @@ plugins {
 
 The reason this solves the problem is that it loads both this plugin and the Kotlin Gradle Plugin in the same classloader. This limitation may one day go away, but you should not hold your breath.
 
+= The Daemon will expire after the build after running out of JVM Metaspace
+
+https://github.com/autonomousapps/dependency-analysis-gradle-plugin/issues/982[Issue]
+
+The nature of the analysis performed by this plugin is such that builds tend to require more than the default amount of
+https://wiki.openjdk.org/display/HotSpot/Metaspace[metaspace] provided by the JVM. This is simply (probably?) unavoidable.
+https://stackoverflow.com/a/54045133/2740621[Since Gradle 5], the default max metaspace provided by Gradle-managed JVMs has been 256 MiB.
+To increase the limit, use the `-XX:MaxMetaspaceSize` flag:
+
+.`gradle.properties`
+[source]
+----
+org.gradle.jvmargs=-XX:MaxMetaspaceSize=1024m
+----
+
 = How to skip analyzing test sources and test dependencies?
 
 For various reasons, you may want to skip analyzing test dependencies. For example, because it makes the analysis take longer and you're not concerned about tests at the moment.
