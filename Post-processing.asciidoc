@@ -2,7 +2,8 @@ It is possible to register a task that will consume the generated advice, giving
 full control over the response to issues detected by the plugin.
 
 > Note: if you want a way to auto-fix dependency issues reported by the plugin, consider instead simply
-running the `fixDependencies` task, or `fixDependencies --upgrade` for only "safe" fixes.
+running the https://github.com/autonomousapps/dependency-analysis-gradle-plugin/wiki/Tasks#fix-dependencies[`fixDependencies`] task,
+or `fixDependencies --upgrade` for only "safe" fixes.
 
 A full-fledged post-processing implementation is out of scope for the moment, but consider the
 following in order to get started. What follows is an example using Gradle's runtime API.
