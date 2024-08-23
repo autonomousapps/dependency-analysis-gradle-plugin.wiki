@@ -3,16 +3,57 @@ Please see the readme or the *releases* tab for the latest release.
 == With plugins block and the Gradle Plugin Portal
 The plugin is available from both the https://plugins.gradle.org/plugin/com.autonomousapps.dependency-analysis[Gradle Plugin Portal] and https://search.maven.org/search?q=com.autonomousapps[Maven Central].
 
-Add to your root project.
+=== Via the Build Health settings plugin
+
+Add to settings script.
+
+.settings.gradle
+[source,groovy]
+----
+plugins {
+  id("com.autonomousapps.build-health") version <<version>>
+
+  // Android and Kotlin must be loaded in the same (or parent) class loader as the
+  // Dependency Analysis Plugin. The lines below are one way to accomplish this
+
+  // Optional, if using Kotlin
+  id("org.jetbrains.kotlin.jvm") version <<version>> apply false
+
+  // Optional, if using Android
+  id("com.android.application") version <<version>> apply false
+  id("org.jetbrains.kotlin.android") version <<version>> apply false
+}
+----
+
+=== Via the Dependency Analysis project plugin
+
+Add to root project.
 
 .root build.gradle
 [source,groovy]
 ----
 plugins {
-  // releases
-  id("com.autonomousapps.dependency-analysis") version "${latest_version}"
-  // latest snapshot
-  id("com.autonomousapps.dependency-analysis") version "+"
+  id("com.autonomousapps.dependency-analysis") version <<version>>
+
+  // Android and Kotlin must be loaded in the same (or parent) class loader as the
+  // Dependency Analysis Plugin. The lines below are one way to accomplish this
+
+  // Optional, if using Kotlin
+  id("org.jetbrains.kotlin.jvm") version <<version>> apply false
+
+  // Optional, if using Android
+  id("com.android.application") version <<version>> apply false
+  id("org.jetbrains.kotlin.android") version <<version>> apply false
+}
+----
+
+*And also add to subprojects,* probably via convention plugins.
+
+.sub/project/build.gradle
+[source,groovy]
+----
+plugins {
+  id("com.autonomousapps.dependency-analysis")
 }
 ----
 
