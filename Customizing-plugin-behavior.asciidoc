@@ -74,7 +74,7 @@ If you want to treat the Kotlin stdlib group as a dependency bundle, you can do 
 [source,groovy]
 ----
 dependencyAnalysis {
-  dependencies {
+  structure {
     bundle("kotlin-stdlib") {
       includeGroup("org.jetbrains.kotlin")
     }
