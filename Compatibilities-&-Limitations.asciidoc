@@ -1,14 +1,14 @@
 == Compatibilities
 
+. Gradle: this plugin is built with Gradle 9.0.0. It is tested against several versions. *The minimum required version of Gradle is 8.11*.
 . It works for JVM projects (Java, Kotlin, Groovy, Scala), and Android projects written in Kotlin or Java.
 . Android Gradle Plugin: this plugin is built with AGP 8.3.x. It is tested to work with several other AGP versions (`com.android.library`, `com.android.application`, and `com.android.test` projects only).
-. Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 2.0.x.
+. Kotlin-JVM and Kotlin-Android plugins: tested with Kotlin 2.2.x.
 . Java plugins: tested with the `java-library` and `java` + `application` plugins bundled with Gradle.
 . Groovy: tested with `java-library` + `groovy` and `application` + `groovy` plugins bundled with Gradle.
 . Scala: tested with `java-library` + `scala` and `application` + `scala` plugins bundled with Gradle.
-. Gradle: this plugin is built with Gradle 8.14.3. It is tested against several versions. *The minimum required version of Gradle is 7.4*.
 
 == Limitations
 
 False positives:: 
-* Non-namespaced Android resources. Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately), when A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` or `android.nonTransitiveRClass=true` in your `gradle.properties` file). This limitation may eventually be lifted.
+* Non-namespaced Android resources. Given a multi-project build with two subprojects, A and B, and A depends on B (A -> B), the plugin will emit a false positive indicating B is unused in A (inaccurately), when A only uses Android `R` references from B and those references _are not namespaced_ (you do _not_ have `android.namespacedRClass=true` or `android.nonTransitiveRClass=true` in your `gradle.properties` file). This limitation is fundamental and will not be lifted.
